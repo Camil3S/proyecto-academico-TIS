@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Número Secreto | Portafolio</title>
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/game.css">
+    <script src="../../js/game.js" defer></script>
+</head>
+<body class="game-page">
+    <header class="game-header">
+        <div class="game-container header-content">
+            <a href="../../index.html#proyectos">← Volver al portafolio</a>
+        </div>
+    </header>
+    <main class="game-container">
+        <div class="game-intro">
+            <div>
+                <h1>Número <em>secreto.</em></h1>
+                <p>Adivina un número del 1 al 10 en tres intentos.</p>
+            </div>
+            <button id="reset" class="outline" type="button">↻ Nueva partida</button>
+        </div>
+        <div class="game-layout">
+            <section class="arena" aria-label="Tablero de juego">
+                <div class="board-header">
+                    <span id="status">En curso</span>
+                    <div class="counter">
+                        <span>Intentos restantes</span>
+                        <strong id="attempts">3</strong>
+                        <div class="lives" aria-hidden="true">
+                            <i></i><i></i><i></i>
+                        </div>
+                    </div>
+                </div>
+                <div id="feedback" class="feedback" role="status" aria-live="polite">
+                    <span class="feedback-icon" aria-hidden="true">i</span>
+                    <div>
+                        <strong id="feedback-title">Tu primera jugada</strong>
+                        <p id="feedback-text">Selecciona o escribe un número.</p>
+                    </div>
+                </div>
+                <div class="board-label">
+                    <h2>Elige tu número</h2>
+                    <span id="range-note">10 posibilidades</span>
+                </div>
+                <div id="keypad" class="keypad" aria-label="Seleccionar número"></div>
+                <p class="legend">Los números tachados quedan descartados por las pistas.</p>
+                <form id="guess-form" novalidate>
+                    <div class="entry">
+                        <label for="guess">Tu respuesta</label>
+                        <input id="guess" type="number" min="1" max="10" step="1" inputmode="numeric" autocomplete="off" placeholder="—">
+                    </div>
+                    <button id="submit" class="confirm" type="submit">Confirmar intento <span aria-hidden="true">↵</span></button>
+                </form>
+            </section>
+            <aside class="side">
+                <section class="record">
+                    <h2>Historial de intentos</h2>
+                    <ol id="history" class="history"></ol>
+                </section>
+                <details class="record rules">
+                    <summary>Cómo jugar</summary>
+                    <p>Selecciona o escribe un entero del 1 al 10 y confirma. Cada respuesta válida consume un intento. Las pistas te ayudan a descartar números. Puedes volver a empezar en cualquier momento.</p>
+                </details>
+            </aside>
+        </div>
+        <details class="record statistics">
+            <summary>Mis estadísticas</summary>
+            <div class="stats">
+                <div><strong id="played">0</strong><span>Partidas</span></div>
+                <div><strong id="wins">0</strong><span>Victorias</span></div>
+                <div><strong id="losses">0</strong><span>Derrotas</span></div>
+                <div><strong id="best">—</strong><span>Mejor marca</span></div>
+                <div><strong id="rate">0%</strong><span>Tasa de victoria</span><div class="rate-track"><div id="rate-bar"></div></div></div>
+            </div>
+            <button id="clear-stats" type="button" class="text-button">Borrar estadísticas</button>
+        </details>
+    </main>
+    <footer class="game-container game-footer">Tecnología y Servicios de Internet · Proyecto académico</footer>
+</body>
+</html>
